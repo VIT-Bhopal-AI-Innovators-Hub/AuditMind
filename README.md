@@ -57,6 +57,7 @@ Docker (Postgres + ML service): `docker compose up --build`
 - [System Flow](docs/READMEs/system_flow.md)
 - [API Reference](docs/READMEs/api_reference.md)
 - [Synthetic Data Spec](docs/READMEs/synthetic_data_spec.md)
+- [Glossary](docs/READMEs/glossary.md)
 - [Roadmap](docs/READMEs/roadmap.md)
 - [Data Setup](data/README.md)
 
