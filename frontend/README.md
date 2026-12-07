@@ -1,10 +1,25 @@
-# Frontend (Next.js)
+# AuditMind Landing Page (`frontend/`)
 
-Relationship Manager dashboard. Talks only to the Spring Boot backend
-(`NEXT_PUBLIC_API_URL`), never to the ML service directly.
+Project landing page introducing **AuditMind** (architecture, explainable scoring pipeline, capabilities, and contributors from VIT Bhopal AI Innovators Hub).
 
-Status: **not scaffolded yet** - see the GitHub issues labelled `frontend`.
+## Stack
+- Next.js (App Router) + TypeScript + Tailwind CSS v4
+- GSAP (`gsap`, `@gsap/react`) + Motion (`motion/react`)
+- `shadcn/ui`, ReactBits (`DotGrid`, `PillNav`, `HoldButton`, `SpotlightCard`, `CountUp`), 21st.dev (`BentoGrid`)
 
-Planned stack: Next.js (App Router) + TypeScript + Tailwind CSS, ESLint, Prettier.
+## Running Locally
 
-Contract: [`docs/READMEs/api_reference.md`](../docs/READMEs/api_reference.md).
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run format
+```

@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Dark Theme: Deep Slate Teal & Marigold Ochre */
+:root {
+  --background: #141d23;
+  --foreground: #f2f5f4;
+  --surface: #1c2830;
+  --surface-translucent: rgba(20, 29, 35, 0.78);
+  --surface-border: rgba(242, 245, 244, 0.11);
+  --surface-highlight: rgba(255, 255, 255, 0.08);
+  --card: #1c2830;
+  --card-foreground: #f2f5f4;
+  --popover: #1c2830;
+  --popover-foreground: #f2f5f4;
+  --primary: #c38c50;
+  --primary-foreground: #141d23;
+  --secondary: #2b3b3d;
+  --secondary-foreground: #f2f5f4;
+  --muted: #263537;
+  --muted-foreground: #9cb2b0;
+  --accent: rgba(195, 140, 80, 0.14);
+  --accent-foreground: #f2f5f4;
+  --accent-tint: rgba(195, 140, 80, 0.14);
+  --destructive: #c46d4c;
+  --border: rgba(242, 245, 244, 0.11);
+  --input: rgba(242, 245, 244, 0.15);
+  --ring: #c38c50;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.33);
+  --radius-2xl: calc(var(--radius) * 1.66);
+}
+
+html {
+  font: 100%/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  caret-color: var(--primary);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+::selection {
+  background: var(--accent-tint);
+  color: var(--foreground);
+}
+
+.type-display {
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  font-optical-sizing: auto;
+}
+
+.type-heading {
+  letter-spacing: -0.018em;
+  line-height: 1.18;
+  font-optical-sizing: auto;
+}
+
+.type-body {
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+
+.surface-translucent {
+  background: var(--surface-translucent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--surface-border);
+  box-shadow: inset 0 1px 0 var(--surface-highlight);
+}
+
+.tactile-press {
+  transition: transform 100ms ease-out;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+  .tactile-press {
+    transition: opacity 150ms ease;
+  }
+  .tactile-press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface-translucent {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
