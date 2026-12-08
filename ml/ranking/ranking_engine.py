@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 
 class RankingEngine:
-    """Combines ML scores, rule-based eligibility, and business priority into final ranking."""
+    """Ranks eligible opportunities by score, business priority, and product name."""
 
     PRIORITY: ClassVar[dict[str, int]] = {
         "credit_card": 3,
